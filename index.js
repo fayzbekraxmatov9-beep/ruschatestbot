@@ -6,9 +6,9 @@ const path = require('path');
 const token = '9053676535:AAHNOje2J_m-WTRtykq2ufdsrs25w8Q7ugA';
 const bot = new Telegraf(token);
 
-// Ustoz sozlamalari
-const TEACHER_USERNAME = 'asloddin1114';
-const TEACHER_CHAT_ID = 7526352036;
+// Ustoz sozlamalari (yangi ustoz: @LShIFRPA)
+const TEACHER_USERNAME = 'LShIFRPA';
+let TEACHER_CHAT_ID = null; // Ustoz botga birinchi marta start bosishi bilan avtomatik ulanadi
 
 const USERS_FILE = path.join(__dirname, 'users.json');
 const QUESTIONS_FILE = path.join(__dirname, 'questions.json');
@@ -129,7 +129,8 @@ bot.start(async (ctx) => {
   const username = ctx.from.username;
 
   if (username && username.toLowerCase() === TEACHER_USERNAME.toLowerCase()) {
-    await ctx.reply("👋 Здравствуйте, Учитель! Вы подключены как администратор. При регистрации новых учеников вам будут приходить уведомления.");
+    TEACHER_CHAT_ID = userId;
+    await ctx.reply("👋 Здравствуйте, Уважаемый Преподаватель! Вы успешно подключены как администратор. При регистрации новых учеников вам будут приходить уведомления.");
   }
 
   const user = users[userId];
